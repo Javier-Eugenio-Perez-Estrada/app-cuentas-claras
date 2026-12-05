@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dcebdc">
+  <title>Cuentas Claras · Facturas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Cuentas Claras, inicio"><span class="brand-icon">CC</span><span>Cuentas <b>Claras</b></span></a>
+    <span class="store-label">ADMINISTRACIÓN · BRICOLAJE</span>
+  </header>
+  <main class="container" id="inicio">
+    <section class="intro"><div><p class="kicker">CONTROL DE PROVEEDORES</p><h1>Facturas bajo control.</h1><p class="intro-text">Prioriza los pagos de tu tienda, sin perder de vista ningún vencimiento.</p></div><button class="button button-dark" id="newInvoice">＋ Nueva factura</button></section>
+    <section class="summary" aria-label="Resumen de pagos">
+      <article class="summary-card"><span>Por pagar</span><strong id="pendingTotal">$0</strong><small id="pendingCount">0 facturas</small></article>
+      <article class="summary-card overdue-card"><span>Vencidas</span><strong id="overdueTotal">$0</strong><small id="overdueCount">0 facturas</small></article>
+      <article class="summary-card soon-card"><span>Vencen en 7 días</span><strong id="soonTotal">$0</strong><small id="soonCount">0 facturas</small></article>
+      <article class="summary-card paid-card"><span>Pagado este mes</span><strong id="paidTotal">$0</strong><small id="paidCount">0 facturas</small></article>
+    </section>
+    <section class="workspace">
+      <aside class="side-panel"><div class="panel-heading"><div><p class="kicker">DIRECTORIO</p><h2>Proveedores</h2></div><button class="button button-light button-small" id="newSupplier">＋ Agregar</button></div><p class="side-hint">Registra aquí tus proveedores para asociarlos a sus facturas.</p><div id="supplierList" class="supplier-list"></div></aside>
+      <section class="invoice-panel"><div class="panel-heading invoice-heading"><div><p class="kicker">TU ACTIVIDAD</p><h2>Facturas</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar factura…" aria-label="Buscar factura"></label></div>
+        <div class="tabs" role="tablist" aria-label="Estado de facturas"><button class="tab active" data-filter="active" role="tab" aria-selected="true">Por atender <span id="activeBadge">0</span></button><button class="tab" data-filter="paid" role="tab" aria-selected="false">Pagadas <span id="paidBadge">0</span></button><button class="tab" data-filter="all" role="tab" aria-selected="false">Todas</button></div>
+        <div id="invoiceList" class="invoice-list"></div>
+      </section>
+    </section>
+    <footer>Información guardada únicamente en este navegador. <button class="link-button" id="exportData">Exportar respaldo</button></footer>
+  </main>
+
+  <dialog id="supplierDialog" class="dialog"><form id="supplierForm"><div class="dialog-head"><div><p class="kicker">DIRECTORIO</p><h2>Nuevo proveedor</h2></div><button type="button" class="close" data-close aria-label="Cerrar">×</button></div><label class="form-field">Nombre de la empresa<input name="name" required maxlength="90" placeholder="Ej. Ferretería Central"></label><label class="form-field">Logotipo <span class="optional">(opcional)</span><input name="logo" type="file" accept="image/*"><small>La imagen se guarda en este dispositivo.</small></label><div class="dialog-actions"><button type="button" class="button button-light" data-close>Cancelar</button><button class="button button-dark">Guardar proveedor</button></div></form></dialog>
+
+  <dialog id="invoiceDialog" class="dialog dialog-wide"><form id="invoiceForm"><div class="dialog-head"><div><p class="kicker">CUENTAS CLARAS</p><h2 id="invoiceDialogTitle">Nueva factura</h2></div><button type="button" class="close" data-close aria-label="Cerrar">×</button></div>
+    <div class="form-grid"><label class="form-field">Proveedor<select name="supplierId" required id="supplierSelect"><option value="">Selecciona un proveedor</option></select><small id="noSuppliersHint" hidden>Primero agrega un proveedor.</small></label><label class="form-field">Folio o número de factura<input name="folio" required maxlength="40" placeholder="Ej. FAC-2026-001"></label>
+      <label class="form-field">Fecha de factura<input name="invoiceDate" type="date" required></label><label class="form-field">Fecha límite de pago<input name="dueDate" type="date" required></label><label class="form-field span-two">Artículo o descripción<input name="description" required maxlength="140" placeholder="Ej. Tornillos galvanizados"></label>
+      <label class="form-field">Código del artículo <span class="optional">(opcional)</span><input name="sku" maxlength="50" placeholder="Ej. TOR-GAL-08"></label><label class="form-field">Cantidad<input name="quantity" type="number" min="0.001" step="0.001" required value="1"></label><label class="form-field">Unidad de medida<select name="unit"><option>Pieza</option><option>Caja</option><option>Kilogramo</option><option>Litro</option><option>Metro</option><option>Servicio</option><option>Otra</option></select></label><label class="form-field">Precio por unidad<input name="unitPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+      <label class="form-field">Importe antes de impuestos<input name="subtotal" type="number" min="0" step="0.01" required placeholder="0.00"></label><label class="form-field">Impuesto (%)<input name="taxRate" type="number" min="0" max="100" step="0.01" value="16" required></label><label class="form-field">Impuesto (importe)<input name="taxAmount" type="number" min="0" step="0.01" placeholder="Automático"></label><div class="total-preview"><span>Total de la factura</span><strong id="totalPreview">$0.00</strong></div></div>
+    <p class="form-note">Para simplificar, cada factura incluye un renglón de artículo o servicio.</p><div class="dialog-actions"><button type="button" class="button button-light" data-close>Cancelar</button><button class="button button-dark" id="saveInvoice">Guardar factura</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
